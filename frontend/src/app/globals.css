@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* ── Digital-book theme tokens (light) ────────────────────────
+   Cream background, charcoal text, one soft sage accent.
+   Utilities like bg-cream / text-charcoal / border-line reference
+   these variables, so dark mode just re-declares the same tokens. */
+@theme {
+  --color-cream: #f7f5f0;
+  --color-cream-deep: #efece4;
+  --color-charcoal: #2a2a28;
+  --color-charcoal-soft: #55534e;
+  --color-sage: #9caf88;
+  --color-sage-dark: #7d9268;
+  --color-sage-soft: #e9eee2;
+  --color-line: #e2ded4;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), ui-serif, Georgia, serif;
+}
+
+/* ── Dark theme ───────────────────────────────────────────────
+   Dark charcoal background, off-white text, the same sage accent
+   brightened for contrast. Re-declaring the tokens under this
+   selector cascades to every utility automatically. */
+[data-theme="dark"] {
+  --color-cream: #1c1c1a;
+  --color-cream-deep: #26251f;
+  --color-charcoal: #f0eee8;
+  --color-charcoal-soft: #a6a49b;
+  --color-sage: #a9be93;
+  --color-sage-dark: #bcd0a4;
+  --color-sage-soft: #2d3626;
+  --color-line: #35342c;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Smoothly cross-fade colors when the theme changes — no layout, no flash. */
+*,
+*::before,
+*::after {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease;
+}
+
+/* Respect users who prefer reduced motion — disable the color transition too. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

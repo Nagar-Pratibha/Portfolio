@@ -1,0 +1,24 @@
+# ── Node / Next.js (frontend) ────────────────────────────────
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Env files (keep .env.example)
+.env
+.env.local
+.env.*.local
+
+# ── Java / Maven (backend) ───────────────────────────────────
+target/
+*.class
+!.mvn/wrapper/maven-wrapper.jar
+
+# ── OS / editor ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

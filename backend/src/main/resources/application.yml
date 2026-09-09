@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: portfolio-api
+  profiles:
+    default: dev
+  # SMTP is optional. Set the MAIL_* environment variables to enable email
+  # notifications; when unset the app still runs and simply skips sending.
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  cors:
+    # Comma-separated list of allowed frontend origins.
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  mail:
+    # Where contact notifications are delivered, and the From address used.
+    to: ${MAIL_TO:}
+    from: ${MAIL_FROM:${MAIL_USERNAME:}}
