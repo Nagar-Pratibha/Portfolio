@@ -19,16 +19,42 @@ Portfolio Project/
 
 ## Run it locally
 
-Start the **backend** first (the contact form talks to it):
+Start the **backend** first (the contact form talks to it).
+
+**1. (Optional) local settings.** Copy the template and fill in only what you need;
+everything is optional in development:
 
 ```bash
 cd backend
-./mvnw spring-boot:run          # Windows: mvnw.cmd spring-boot:run
+cp .env.example .env            # Windows PowerShell: Copy-Item .env.example .env
 ```
 
-- Runs on <http://localhost:8080> using the `dev` profile (in-memory H2).
-- H2 console: <http://localhost:8080/h2-console>
-  (JDBC URL `jdbc:h2:mem:portfolio`, user `sa`, empty password).
+`backend/.env` is git-ignored — real credentials belong there (or in real
+environment variables), never in `application.yml`.
+
+**2. Start it from inside `backend/`:**
+
+```bash
+cd backend
+./mvnw spring-boot:run          # Windows PowerShell: .\mvnw.cmd spring-boot:run
+```
+
+> **Run it from the `backend/` directory.** `.env` is resolved relative to the
+> working directory; starting from elsewhere (e.g. `backend/mvnw` from the repo
+> root, or an IDE with a different working directory) silently skips it.
+
+What happens on startup (`dev` profile, the default):
+
+1. A fresh **in-memory H2** database is created (data is lost on every restart).
+2. **Flyway** applies the schema migrations in `src/main/resources/db/migration`
+   (`V1`, `V2`, …).
+3. Hibernate **validates** the entities against that schema and refuses to start
+   on any mismatch.
+4. The API listens on <http://localhost:8080>.
+
+H2 console: <http://localhost:8080/h2-console> — JDBC URL
+`jdbc:h2:mem:portfolio;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH`,
+user `sa`, empty password.
 
 Then the **frontend**:
 
@@ -52,14 +78,19 @@ Open <http://localhost:3000>.
 
 ### Frontend (`frontend/.env.local`)
 
-| Variable              | Default                 | Purpose                        |
-| --------------------- | ----------------------- | ------------------------------ |
-| `NEXT_PUBLIC_API_URL` | `http://localhost:8080` | Base URL of the backend API.   |
+| Variable              | Default                 | Purpose                                                        |
+| --------------------- | ----------------------- | -------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:8080` | Backend URL used by the browser (contact form). Inlined at build time. |
 
-### Backend (environment variables)
+### Backend (`backend/.env` or environment variables)
+
+Values are read from real environment variables first, then from the optional
+git-ignored `backend/.env` (see `backend/.env.example`).
 
 Email notifications are **optional** — without them the app still runs and just
-skips sending. To enable them, set:
+skips sending. To enable them, set (for Gmail, `MAIL_PASSWORD` must be an
+[App Password](https://support.google.com/accounts/answer/185833), not your
+account password):
 
 | Variable                     | Example                     | Purpose                          |
 | ---------------------------- | --------------------------- | -------------------------------- |
@@ -78,6 +109,22 @@ DB_URL=jdbc:postgresql://host:5432/portfolio DB_USER=… DB_PASSWORD=… \
   java -jar backend/target/portfolio-api-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod
 ```
 
+| Variable      | Default                                     | Purpose                 |
+| ------------- | ------------------------------------------- | ----------------------- |
+| `DB_URL`      | `jdbc:postgresql://localhost:5432/portfolio` | PostgreSQL JDBC URL.   |
+| `DB_USER`     | `portfolio`                                 | Database user.          |
+| `DB_PASSWORD` | *(empty)*                                   | Database password.      |
+
+On first start against an **empty** database, Flyway creates every table
+automatically.
+
+### Database migrations
+
+The schema is owned by Flyway, not Hibernate. To change it, **add** a new file
+such as `db/migration/V2__describe_change.sql` — never edit a migration that has
+already run against a real database (Flyway checksums them and will refuse to
+start).
+
 ## Contact API
 
 `POST /api/contact`
@@ -91,8 +138,8 @@ DB_URL=jdbc:postgresql://host:5432/portfolio DB_USER=… DB_PASSWORD=… \
 - Spam (honeypot filled, too many links, blocklisted terms) is stored with
   `spam=true` and no email is sent.
 
-`GET /api/contact` lists stored messages (intended for local inspection; add auth
-before exposing publicly).
+Stored messages are **not** publicly listable (`GET /api/contact` returns `405`);
+an authenticated admin view is planned.
 
 ## Build
 

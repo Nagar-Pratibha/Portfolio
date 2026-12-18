@@ -5,10 +5,8 @@ import com.portfolio.dto.ContactResponse;
 import com.portfolio.model.ContactMessage;
 import com.portfolio.service.ContactService;
 import jakarta.validation.Valid;
-import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,9 +30,6 @@ public class ContactController {
                 .body(new ContactResponse(saved.getId(), "received"));
     }
 
-    /** Simple admin-style listing (useful for local inspection / future auth). */
-    @GetMapping
-    public List<ContactMessage> list() {
-        return contactService.findAll();
-    }
+    // Intentionally no public GET: contact messages contain visitors' personal data.
+    // An authenticated admin listing is added with the security work.
 }

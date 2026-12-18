@@ -3,6 +3,10 @@ spring:
     name: portfolio-api
   profiles:
     default: dev
+  # Optional local secrets file (git-ignored). Copy .env.example to .env and fill
+  # in values there; real environment variables still take precedence.
+  config:
+    import: optional:file:.env[.properties]
   # SMTP is optional. Set the MAIL_* environment variables to enable email
   # notifications; when unset the app still runs and simply skips sending.
   mail:
@@ -16,6 +20,13 @@ spring:
           auth: true
           starttls:
             enable: true
+  jpa:
+    # Entities are mapped to DTOs inside @Transactional service methods, so the
+    # session doesn't need to stay open while the response is rendered.
+    open-in-view: false
+  # Schema is owned by the Flyway migrations in db/migration — Hibernate only validates.
+  flyway:
+    locations: classpath:db/migration
 
 app:
   cors:

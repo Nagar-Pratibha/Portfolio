@@ -22,3 +22,62 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+
+# ==========================================
+# Frontend (Next.js)
+# ==========================================
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/node_modules/
+frontend/.pnpm-store/
+
+# Next.js / Node Environment & Logs
+frontend/.env*.local
+frontend/.env
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+
+# Vercel / IDE
+frontend/.vercel/
+frontend/.idea/
+frontend/.vscode/
+
+
+# ==========================================
+# Backend (Spring Boot)
+# ==========================================
+# Build Output Directories
+backend/target/
+backend/build/
+backend/out/
+backend/bin/
+
+# Package Files (JAR / WAR)
+backend/*.jar
+backend/*.war
+backend/*.ear
+backend/*.rar
+
+# Gradle / Maven Cache & Wrappers (optional local runtime data)
+backend/.gradle/
+backend/build.log
+
+# Spring Boot Configuration & Environment
+backend/src/main/resources/application-*.properties
+backend/src/main/resources/application-*.yml
+!backend/src/main/resources/application-example.properties
+backend/.env
+
+# IDE and Editor Files
+backend/.idea/
+backend/*.iml
+backend/.classpath
+backend/.project
+backend/.settings/
+backend/nbproject/
+backend/.vscode/
+
