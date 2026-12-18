@@ -5,7 +5,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 import java.time.Instant;
 import org.hibernate.annotations.CreationTimestamp;
@@ -24,7 +23,8 @@ public class ContactMessage {
     @Column(nullable = false)
     private String email;
 
-    @Lob
+    // Plain String over a TEXT column (no @Lob): PostgreSQL and H2's PostgreSQL mode
+    // both report TEXT as VARCHAR, which is what Hibernate's schema validation expects.
     @Column(nullable = false, columnDefinition = "text")
     private String message;
 

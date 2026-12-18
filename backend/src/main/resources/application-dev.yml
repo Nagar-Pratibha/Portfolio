@@ -1,12 +1,15 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:portfolio;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    # PostgreSQL compatibility mode keeps the Flyway SQL portable between H2 (dev)
+    # and PostgreSQL (prod).
+    url: jdbc:h2:mem:portfolio;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
     driver-class-name: org.h2.Driver
     username: sa
     password: ""
   jpa:
     hibernate:
-      ddl-auto: update
+      # Same as prod: Flyway creates the schema, Hibernate fails fast on any drift.
+      ddl-auto: validate
     properties:
       hibernate:
         format_sql: true
